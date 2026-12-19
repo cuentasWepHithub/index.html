@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Studio — Uñas &amp; Pestañas | Caballito, CABA</title>
+    <!-- Google Fonts: Cormorant Garamond para títulos y Plus Jakarta Sans para textos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F2',
+                        blush: '#F3E9E7',
+                        roseaccent: '#C88D94',
+                        rosedark: '#B0747C',
+                        softgold: '#C5A47E',
+                        espresso: '#2A2322',
+                        muted: '#6E6260',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-roseaccent/30 selection:text-espresso overflow-x-hidden">
+
+    <!-- ==================== 1. BARRA DE NAVEGACIÓN FIJA ==================== -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-roseaccent/15 border border-roseaccent/40 flex items-center justify-center text-roseaccent group-hover:bg-roseaccent group-hover:text-white transition-colors">
+                        <!-- Ícono SVG Flor / Destello -->
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3c.5 4.5 2.5 6.5 7 7-4.5.5-6.5 2.5-7 7-.5-4.5-2.5-6.5-7-7 4.5-.5 6.5-2.5 7-7z"></path>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <span class="font-serif text-2xl font-semibold tracking-wide text-espresso block">Aura Studio</span>
+                        <span class="text-[10px] tracking-[0.25em] text-softgold uppercase font-medium">Uñas &amp; Pestañas</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+                    <a href="#inicio" class="hover:text-roseaccent transition-colors">Inicio</a>
+                    <a href="#servicios" class="hover:text-roseaccent transition-colors">Servicios</a>
+                    <a href="#galeria" class="hover:text-roseaccent transition-colors">Galería</a>
+                    <a href="#opiniones" class="hover:text-roseaccent transition-colors">Opiniones</a>
+                    <a href="#turnos" class="hover:text-roseaccent transition-colors">Turnos</a>
+                </nav>
+
+                <!-- Botón Reservar + Menú Móvil -->
+                <div class="flex items-center gap-3">
+                    <a href="#turnos" class="hidden sm:inline-flex items-center gap-2 bg-roseaccent hover:bg-rosedark text-white font-medium text-sm px-5 py-2.5 rounded-full transition-all shadow-md shadow-roseaccent/20 hover:-translate-y-0.5">
+                        Reservar Turno
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-full bg-white border border-espresso/10 text-espresso hover:text-roseaccent transition-colors">
+                        <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-espresso/10 shadow-lg">
+            <div class="px-4 pt-3 pb-6 space-y-1.5">
+                <a href="#inicio" class="mobile-link block px-4 py-3 rounded-2xl text-espresso hover:bg-cream hover:text-roseaccent font-medium transition-colors">Inicio</a>
+                <a href="#servicios" class="mobile-link block px-4 py-3 rounded-2xl text-espresso hover:bg-cream hover:text-roseaccent font-medium transition-colors">Servicios</a>
+                <a href="#galeria" class="mobile-link block px-4 py-3 rounded-2xl text-espresso hover:bg-cream hover:text-roseaccent font-medium transition-colors">Galería</a>
+                <a href="#opiniones" class="mobile-link block px-4 py-3 rounded-2xl text-espresso hover:bg-cream hover:text-roseaccent font-medium transition-colors">Opiniones</a>
+                <a href="#turnos" class="mobile-link block px-4 py-3 rounded-2xl text-espresso hover:bg-cream hover:text-roseaccent font-medium transition-colors">Turnos</a>
+                <a href="#turnos" class="mobile-link block text-center mt-3 bg-roseaccent hover:bg-rosedark text-white font-semibold py-3.5 rounded-full transition-colors">
+                    Reservar Turno Ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="inicio" class="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28">
+        <!-- Destellos decorativos suaves -->
+        <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-roseaccent/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 left-0 w-80 h-80 rounded-full bg-softgold/10 blur-3xl"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Columna Texto -->
+                <div class="lg:col-span-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-softgold/30 text-softgold text-xs font-semibold tracking-widest uppercase mb-6 shadow-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-roseaccent"></span>
+                        Caballito · Parque Chacabuco, CABA
+                    </div>
+
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4rem] font-semibold text-espresso leading-[1.08] tracking-tight">
+                        Realzá tu belleza natural <span class="italic text-roseaccent font-medium">en cada detalle</span>
+                    </h1>
+
+                    <p class="mt-6 text-base sm:text-lg text-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Estudio boutique especializado en manicuría rusa, kapping gel, soft gel, lifting y extensiones de pestañas. Un espacio cálido, higiénico y pensado para que disfrutes tu momento.
+                    </p>
+
+                    <!-- Botones CTA -->
+                    <div class="mt-9 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#turnos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-roseaccent hover:bg-rosedark text-white font-semibold px-8 py-4 rounded-full transition-all shadow-lg shadow-roseaccent/25 hover:-translate-y-0.5">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/>
+                            </svg>
+                            Reservar por WhatsApp
+                        </a>
+                        <a href="#servicios" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-blush text-espresso border border-espresso/15 font-semibold px-8 py-4 rounded-full transition-all">
+                            Ver precios
+                            <svg class="w-4 h-4 text-roseaccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Mini indicadores -->
+                    <div class="mt-10 pt-8 border-t border-espresso/10 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso">4.9 ★</p>
+                            <p class="text-xs text-muted mt-0.5">+240 clientas</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso">100%</p>
+                            <p class="text-xs text-muted mt-0.5">Esterilizado</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso">10% OFF</p>
+                            <p class="text-xs text-muted mt-0.5">En efectivo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Imagen Editorial -->
+                <div class="lg:col-span-6">
+                    <div class="relative max-w-md mx-auto lg:max-w-none">
+                        <div class="rounded-[2.5rem] overflow-hidden bg-white p-3 shadow-xl shadow-espresso/5 border border-espresso/5">
+                            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80"
+                                 alt="Manicuría rusa y esmaltado semipermanente en tonos nude en Aura Studio"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x950/F3E9E7/2A2322?text=Aura+Studio+%E2%80%A2+U%C3%B1as+%26+Pesta%C3%B1as';"
+                                 class="w-full h-[380px] sm:h-[480px] object-cover rounded-[2rem]">
+                        </div>
+
+                        <!-- Tarjeta flotante estética -->
+                        <div class="absolute -bottom-5 left-4 sm:left-8 bg-white/95 backdrop-blur-md border border-espresso/10 rounded-2xl p-4 shadow-lg flex items-center gap-3.5 max-w-xs">
+                            <div class="w-11 h-11 rounded-full bg-blush text-roseaccent flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-softgold">Atención personalizada</p>
+                                <p class="text-sm font-semibold text-espresso">Turnos sin espera · Mar a Sáb</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. CATÁLOGO DE SERVICIOS Y PRECIOS ==================== -->
+    <section id="servicios" class="py-20 bg-white border-t border-espresso/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-softgold text-xs font-semibold tracking-[0.22em] uppercase">Menú de Servicios</span>
+                <h2 class="mt-2 font-serif text-4xl sm:text-5xl font-semibold text-espresso">Servicios &amp; Precios</h2>
+                <p class="mt-3 text-muted text-sm sm:text-base">
+                    Trabajamos con productos hipoalergénicos de primera línea y herramientas esterilizadas en autoclave para cada clienta.
+                </p>
+            </div>
+
+            <!-- Pestañas de Filtro -->
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3" role="tablist" aria-label="Filtrar servicios">
+                <button type="button" data-filter="todos" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-roseaccent text-white shadow-md shadow-roseaccent/20">
+                    Todos
+                </button>
+                <button type="button" data-filter="unas" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream text-muted hover:text-espresso border border-espresso/10">
+                    Uñas
+                </button>
+                <button type="button" data-filter="pestanas" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream text-muted hover:text-espresso border border-espresso/10">
+                    Pestañas
+                </button>
+                <button type="button" data-filter="cejas" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream text-muted hover:text-espresso border border-espresso/10">
+                    Cejas
+                </button>
+                <button type="button" data-filter="combos" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream text-muted hover:text-espresso border border-espresso/10">
+                    Combos
+                </button>
+            </div>
+
+            <!-- Grilla de Servicios -->
+            <div id="services-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Renderizado por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. GALERÍA DE TRABAJOS ==================== -->
+    <section id="galeria" class="py-20 bg-cream border-t border-espresso/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-softgold text-xs font-semibold tracking-[0.22em] uppercase">Portfolio</span>
+                    <h2 class="mt-2 font-serif text-4xl sm:text-5xl font-semibold text-espresso">Nuestros Trabajos</h2>
+                </div>
+
+                <!-- Filtros de Galería -->
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-gallery="todos" class="gallery-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-espresso text-white">
+                        Todos
+                    </button>
+                    <button type="button" data-gallery="unas" class="gallery-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-espresso/10 hover:text-espresso">
+                        Uñas
+                    </button>
+                    <button type="button" data-gallery="pestanas" class="gallery-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-espresso/10 hover:text-espresso">
+                        Pestañas
+                    </button>
+                    <button type="button" data-gallery="cejas" class="gallery-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-espresso/10 hover:text-espresso">
+                        Cejas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grilla de 6 Tarjetas Visuales -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Renderizado por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. RESERVADOR INTERACTIVO DE TURNOS ==================== -->
+    <section id="turnos" class="py-20 bg-white border-t border-espresso/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-softgold text-xs font-semibold tracking-[0.22em] uppercase">Agenda Online</span>
+                <h2 class="mt-2 font-serif text-4xl sm:text-5xl font-semibold text-espresso">Reservá tu turno</h2>
+                <p class="mt-3 text-muted text-sm sm:text-base">
+                    Completá tus datos y armamos tu mensaje de WhatsApp al instante para coordinar disponibilidad.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Formulario -->
+                <form id="booking-form" class="lg:col-span-7 bg-cream border border-espresso/10 rounded-[2rem] p-6 sm:p-8 space-y-5">
+                    <div>
+                        <label for="client-name" class="block text-sm font-semibold text-espresso mb-2">Tu nombre</label>
+                        <input id="client-name" type="text" required placeholder="Ej: Camila Fernández"
+                            class="w-full bg-white border border-espresso/15 focus:border-roseaccent focus:ring-1 focus:ring-roseaccent rounded-2xl px-4 py-3.5 text-espresso placeholder-muted/60 outline-none transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="booking-service" class="block text-sm font-semibold text-espresso mb-2">Servicio deseado</label>
+                        <select id="booking-service" required
+                            class="w-full bg-white border border-espresso/15 focus:border-roseaccent focus:ring-1 focus:ring-roseaccent rounded-2xl px-4 py-3.5 text-espresso outline-none transition-colors">
+                            <!-- Sincronizado por JS -->
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="booking-day" class="block text-sm font-semibold text-espresso mb-2">Día preferido</label>
+                            <select id="booking-day" required
+                                class="w-full bg-white border border-espresso/15 focus:border-roseaccent focus:ring-1 focus:ring-roseaccent rounded-2xl px-4 py-3.5 text-espresso outline-none transition-colors">
+                                <option value="Martes">Martes</option>
+                                <option value="Miércoles">Miércoles</option>
+                                <option value="Jueves">Jueves</option>
+                                <option value="Viernes">Viernes</option>
+                                <option value="Sábado">Sábado</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="booking-time" class="block text-sm font-semibold text-espresso mb-2">Franja horaria</label>
+                            <select id="booking-time" required
+                                class="w-full bg-white border border-espresso/15 focus:border-roseaccent focus:ring-1 focus:ring-roseaccent rounded-2xl px-4 py-3.5 text-espresso outline-none transition-colors">
+                                <option value="Mañana (10 a 13 hs)">Mañana (10 a 13 hs)</option>
+                                <option value="Tarde (14 a 17 hs)">Tarde (14 a 17 hs)</option>
+                                <option value="Últimos turnos (17 a 20 hs)">Últimos turnos (17 a 20 hs)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="booking-note" class="block text-sm font-semibold text-espresso mb-2">Nota opcional</label>
+                        <input id="booking-note" type="text" placeholder="Ej: Tengo que retirar semi anterior"
+                            class="w-full bg-white border border-espresso/15 focus:border-roseaccent focus:ring-1 focus:ring-roseaccent rounded-2xl px-4 py-3.5 text-espresso placeholder-muted/60 outline-none transition-colors">
+                    </div>
+
+                    <!-- Feedback sin usar alert() -->
+                    <div id="form-feedback" class="hidden rounded-2xl px-4 py-3 text-sm font-medium"></div>
+
+                    <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-roseaccent hover:bg-rosedark text-white font-semibold text-base py-4 rounded-full transition-all shadow-lg shadow-roseaccent/25 hover:-translate-y-0.5">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/>
+                        </svg>
+                        Confirmar por WhatsApp
+                    </button>
+                </form>
+
+                <!-- Vista Previa en Vivo de WhatsApp -->
+                <div class="lg:col-span-5 bg-cream border border-espresso/10 rounded-[2rem] p-6 sm:p-7">
+                    <div class="flex items-center justify-between pb-4 border-b border-espresso/10">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-roseaccent/20 text-roseaccent flex items-center justify-center font-serif font-bold text-lg">
+                                A
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-espresso">Aura Studio</p>
+                                <p class="text-xs text-emerald-600 font-medium">Vista previa de WhatsApp</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-white text-muted border border-espresso/10">En vivo</span>
+                    </div>
+
+                    <div class="mt-5 bg-[#EFEAE2] rounded-2xl p-4 border border-espresso/5">
+                        <div id="whatsapp-preview" class="bg-[#D9FDD3] text-[#111B21] text-sm leading-relaxed rounded-2xl rounded-tr-sm p-4 shadow-sm whitespace-pre-line">
+                            <!-- Actualizado por JS -->
+                        </div>
+                        <p class="text-[11px] text-muted text-right mt-2">Listo para enviar ✓✓</p>
+                    </div>
+
+                    <div class="mt-4 flex items-center justify-between gap-3">
+                        <button type="button" id="copy-msg-btn" class="flex-1 text-xs font-semibold text-espresso hover:text-roseaccent bg-white border border-espresso/10 hover:border-roseaccent/40 py-2.5 px-3 rounded-full transition-colors">
+                            Copiar mensaje
+                        </button>
+                        <span id="copy-status" class="text-xs text-emerald-600 font-semibold hidden">¡Copiado!</span>
+                    </div>
+
+                    <p class="mt-4 text-xs text-muted leading-relaxed">
+                        * Para reservar el turno solicitamos una pequeña seña por transferencia que luego se descuenta del total del servicio.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. RESEÑAS Y PREGUNTAS FRECUENTES ==================== -->
+    <section id="opiniones" class="py-20 bg-cream border-t border-espresso/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Reseñas -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-softgold text-xs font-semibold tracking-[0.22em] uppercase">Experiencias</span>
+                <h2 class="mt-2 font-serif text-4xl sm:text-5xl font-semibold text-espresso">Lo que dicen nuestras clientas</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="bg-white border border-espresso/5 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-softgold text-sm tracking-widest mb-3" aria-label="5 de 5 estrellas">★★★★★</div>
+                        <p class="text-muted text-sm leading-relaxed">
+                            "Me hice kapping gel por primera vez y me duró casi un mes intacto. La manicuría rusa es súper delicada, no duele nada y el estudio es divino y re limpio."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-espresso/5 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blush text-roseaccent font-semibold text-sm flex items-center justify-center">MS</div>
+                        <div>
+                            <p class="text-sm font-semibold text-espresso">Micaela Suárez</p>
+                            <p class="text-xs text-muted">Clienta de Caballito</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bg-white border border-espresso/5 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-softgold text-sm tracking-widest mb-3" aria-label="5 de 5 estrellas">★★★★★</div>
+                        <p class="text-muted text-sm leading-relaxed">
+                            "Probé el Combo Aura (semi + lifting) y salí enamorada. Mis pestañas quedaron súper arqueadas pero naturales, ya no uso ni máscara. ¡Vuelvo siempre!"
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-espresso/5 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blush text-roseaccent font-semibold text-sm flex items-center justify-center">VL</div>
+                        <div>
+                            <p class="text-sm font-semibold text-espresso">Valentina López</p>
+                            <p class="text-xs text-muted">Clienta de Parque Chacabuco</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bg-white border border-espresso/5 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-softgold text-sm tracking-widest mb-3" aria-label="5 de 5 estrellas">★★★★★</div>
+                        <p class="text-muted text-sm leading-relaxed">
+                            "Súper puntuales con los turnos y re amorosas. Me hicieron laminado de cejas y soft gel en tono milky y quedaron soñadas. Súper recomendable."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-espresso/5 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blush text-roseaccent font-semibold text-sm flex items-center justify-center">AG</div>
+                        <div>
+                            <p class="text-sm font-semibold text-espresso">Agustina Gómez</p>
+                            <p class="text-xs text-muted">Clienta verificada</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Preguntas Frecuentes (Acordeón) -->
+            <div class="mt-20 max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-softgold text-xs font-semibold tracking-[0.22em] uppercase">Dudas Comunes</span>
+                    <h3 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-espresso">Preguntas Frecuentes</h3>
+                </div>
+
+                <div class="space-y-3" id="faq-list">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item bg-white border border-espresso/10 rounded-2xl overflow-hidden">
+                        <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-espresso text-sm sm:text-base">
+                            <span>¿Cómo reservo mi turno?</span>
+                            <svg class="faq-icon w-5 h-5 text-roseaccent shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-muted leading-relaxed">
+                            Elegís el servicio y tu franja horaria en el formulario de arriba y nos enviás el mensaje por WhatsApp. Te confirmamos disponibilidad y te pasamos el alias para abonar una seña de $5.000 (que se descuenta del total el día del turno).
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item bg-white border border-espresso/10 rounded-2xl overflow-hidden">
+                        <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-espresso text-sm sm:text-base">
+                            <span>¿Cuánto dura el lifting de pestañas?</span>
+                            <svg class="faq-icon w-5 h-5 text-roseaccent shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-muted leading-relaxed">
+                            El efecto del lifting con nutrición de keratina dura entre 6 y 8 semanas, acompañando el ciclo natural de renovación de tus pestañas. No requiere mantenimiento intermedio.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item bg-white border border-espresso/10 rounded-2xl overflow-hidden">
+                        <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-espresso text-sm sm:text-base">
+                            <span>¿Qué medios de pago aceptan?</span>
+                            <svg class="faq-icon w-5 h-5 text-roseaccent shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-muted leading-relaxed">
+                            Aceptamos transferencia bancaria, Mercado Pago y efectivo. Abonando en efectivo en el estudio tenés un <strong>10% de descuento</strong> sobre el precio de lista.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item bg-white border border-espresso/10 rounded-2xl overflow-hidden">
+                        <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-espresso text-sm sm:text-base">
+                            <span>¿Tengo que avisar si traigo esmaltado de otro lugar?</span>
+                            <svg class="faq-icon w-5 h-5 text-roseaccent shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-muted leading-relaxed">
+                            Sí, por favor indicalo en la nota opcional al reservar para que podamos calcular 15 minutos extra de retiro cuidado y no atrasar el turno siguiente.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. UBICACIÓN, HORARIOS Y MEDIOS DE PAGO ==================== -->
+    <section id="contacto" class="py-20 bg-white border-t border-espresso/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Ubicación -->
+                <div class="bg-cream border border-espresso/10 rounded-[2rem] p-7 sm:p-9 flex flex-col justify-between">
+                    <div>
+                        <span class="text-softgold text-xs font-semibold tracking-[0.22em] uppercase">Encontranos</span>
+                        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-espresso">Ubicación &amp; Contacto</h2>
+                        <p class="mt-3 text-muted text-sm sm:text-base leading-relaxed">
+                            Te esperamos en nuestro estudio privado entre Caballito y Parque Chacabuco, a pocas cuadras de Av. Pedro Goyena y Subte E.
+                        </p>
+
+                        <div class="mt-6 space-y-4 text-sm">
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-roseaccent shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-semibold text-espresso">Av. José María Moreno 780, Piso 2</p>
+                                    <p class="text-muted">Caballito / Parque Chacabuco, CABA</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-roseaccent shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-semibold text-espresso">+54 9 11 5555-0244</p>
+                                    <p class="text-muted">Turnos y consultas por WhatsApp</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                        <a href="https://maps.google.com/?q=Av.+Jose+Maria+Moreno+780,+CABA,+Argentina" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center gap-2 bg-roseaccent hover:bg-rosedark text-white font-semibold text-sm py-3.5 px-5 rounded-full transition-colors">
+                            Ver en Google Maps
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-blush text-espresso border border-espresso/15 font-semibold text-sm py-3.5 px-5 rounded-full transition-colors">
+                            @aurastudio.ba
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Horarios y Medios de Pago -->
+                <div class="bg-cream border border-espresso/10 rounded-[2rem] p-7 sm:p-9 flex flex-col justify-between">
+                    <div>
+                        <span class="text-softgold text-xs font-semibold tracking-[0.22em] uppercase">Horarios &amp; Pagos</span>
+                        <h3 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-espresso">Cuándo te esperamos</h3>
+
+                        <div class="mt-6 divide-y divide-espresso/10 text-sm">
+                            <div class="py-3 flex items-center justify-between">
+                                <span class="text-muted font-medium">Martes a Sábados</span>
+                                <span class="text-espresso font-semibold">10:00 – 20:00 hs</span>
+                            </div>
+                            <div class="py-3 flex items-center justify-between">
+                                <span class="text-muted">Domingos y Lunes</span>
+                                <span class="text-muted font-medium">Cerrado</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 space-y-3">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-softgold">Medios de pago</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3.5 py-1.5 rounded-full bg-white border border-roseaccent/30 text-espresso text-xs font-semibold">Efectivo (10% OFF)</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-white border border-espresso/10 text-espresso text-xs font-medium">Transferencia</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-white border border-espresso/10 text-espresso text-xs font-medium">Mercado Pago</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-4 rounded-2xl bg-white border border-espresso/5 text-xs text-muted leading-relaxed">
+                        ✨ Atención exclusivamente con turno previo para garantizarte un ambiente tranquilo y puntual.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-cream border-t border-espresso/10 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <span class="font-serif text-xl font-semibold text-espresso">Aura Studio — Uñas &amp; Pestañas</span>
+                <p class="text-xs text-muted mt-1">Caballito / Parque Chacabuco, CABA · Todos los derechos reservados.</p>
+            </div>
+            <p class="text-xs sm:text-sm text-muted">
+                Demo creada por <span class="text-roseaccent font-semibold">Sebastián Larrieta</span> — Desarrollo Web
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+    <a href="https://wa.me/5491155550244?text=Hola%20Aura%20Studio!%20Quisiera%20hacer%20una%20consulta%20por%20turnos." target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp"
+       class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-xl shadow-emerald-500/30 transition-transform hover:scale-110">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/>
+        </svg>
+    </a>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        // 1. Catálogo de Servicios
+        const services = [
+            // Uñas
+            {
+                name: 'Esmaltado Semipermanente',
+                category: 'unas',
+                price: '$18.000',
+                duration: '50 min',
+                badge: '',
+                description: 'Manicuría rusa combinada + nivelación suave + esmaltado semipermanente de larga duración.'
+            },
+            {
+                name: 'Kapping Gel',
+                category: 'unas',
+                price: '$22.000',
+                duration: '65 min',
+                badge: '',
+                description: 'Baño de gel protector sobre tu uña natural para reforzarla, evitar quiebres y lograr un crecimiento sano.'
+            },
+            {
+                name: 'Soft Gel / Esculpidas',
+                category: 'unas',
+                price: '$28.000',
+                duration: '90 min',
+                badge: '',
+                description: 'Extensión liviana y resistente con acabado ultra natural en la forma y largo que elijas.'
+            },
+            {
+                name: 'Retiro + Manicuría Rusa',
+                category: 'unas',
+                price: '$12.000',
+                duration: '35 min',
+                badge: '',
+                description: 'Retiro cuidadoso de material anterior, limpieza profunda de cutículas e hidratación con aceite.'
+            },
+            // Pestañas
+            {
+                name: 'Lifting de Pestañas + Nutrición',
+                category: 'pestanas',
+                price: '$20.000',
+                duration: '60 min',
+                badge: '',
+                description: 'Arqueado natural desde la raíz + tinte negro intenso + baño nutritivo de keratina.'
+            },
+            {
+                name: 'Extensiones Clásicas Pelo por Pelo',
+                category: 'pestanas',
+                price: '$26.000',
+                duration: '90 min',
+                badge: '',
+                description: 'Aplicación de una extensión por cada pestaña natural para un efecto elegante y definido.'
+            },
+            {
+                name: 'Volumen Tecnológico / Híbrido',
+                category: 'pestanas',
+                price: '$32.000',
+                duration: '105 min',
+                badge: '',
+                description: 'Mayor densidad y textura con fibras tecnológicas ultralivianas que cuidan tus pestañas.'
+            },
+            // Cejas
+            {
+                name: 'Perfilado con Diseño',
+                category: 'cejas',
+                price: '$10.000',
+                duration: '25 min',
+                badge: '',
+                description: 'Diseño personalizado según la armonía de tu rostro con pinza y terminación prolija.'
+            },
+            {
+                name: 'Laminado de Cejas + Perfilado',
+                category: 'cejas',
+                price: '$18.000',
+                duration: '45 min',
+                badge: '',
+                description: 'Alisado y fijación del vello para lograr cejas más pobladas, ordenadas y con efecto lifting.'
+            },
+            // Combos
+            {
+                name: 'Combo Aura (Semipermanente + Lifting)',
+                category: 'combos',
+                price: '$34.000',
+                duration: '105 min',
+                badge: 'Más elegido',
+                description: 'Nuestro combo estrella: manos impecables con semipermanente y mirada fresca con lifting + nutrición.'
+            },
+            {
+                name: 'Combo Glow (Kapping + Laminado de Cejas)',
+                category: 'combos',
+                price: '$36.000',
+                duration: '105 min',
+                badge: 'Ahorro',
+                description: 'Refuerzo de kapping gel en uñas naturales combinado con laminado y perfilado de cejas.'
+            }
+        ];
+
+        // 2. Galería de Trabajos
+        const galleryItems = [
+            {
+                title: 'Kapping Gel Milky Nude',
+                category: 'unas',
+                tag: 'Uñas',
+                img: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x600/F3E9E7/2A2322?text=Kapping+Gel+Nude'
+            },
+            {
+                title: 'Soft Gel Baby Boomer',
+                category: 'unas',
+                tag: 'Uñas',
+                img: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x600/FAF7F2/2A2322?text=Soft+Gel+Baby+Boomer'
+            },
+            {
+                title: 'Lifting + Nutrición Keratina',
+                category: 'pestanas',
+                tag: 'Pestañas',
+                img: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x600/F3E9E7/2A2322?text=Lifting+de+Pesta%C3%B1as'
+            },
+            {
+                title: 'Volumen Tecnológico Suave',
+                category: 'pestanas',
+                tag: 'Pestañas',
+                img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x600/FAF7F2/2A2322?text=Extensiones+Pesta%C3%B1as'
+            },
+            {
+                title: 'Laminado + Perfilado Natural',
+                category: 'cejas',
+                tag: 'Cejas',
+                img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x600/F3E9E7/2A2322?text=Laminado+de+Cejas'
+            },
+            {
+                title: 'Semipermanente Glazed Pearl',
+                category: 'unas',
+                tag: 'Uñas',
+                img: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x600/FAF7F2/2A2322?text=Semipermanente+Pearl'
+            }
+        ];
+
+        // Referencias DOM
+        const servicesGrid = document.getElementById('services-grid');
+        const serviceTabs = document.querySelectorAll('.service-tab');
+        const galleryGrid = document.getElementById('gallery-grid');
+        const galleryTabs = document.querySelectorAll('.gallery-tab');
+        const bookingServiceSelect = document.getElementById('booking-service');
+        const clientNameInput = document.getElementById('client-name');
+        const bookingDaySelect = document.getElementById('booking-day');
+        const bookingTimeSelect = document.getElementById('booking-time');
+        const bookingNoteInput = document.getElementById('booking-note');
+        const whatsappPreview = document.getElementById('whatsapp-preview');
+        const bookingForm = document.getElementById('booking-form');
+        const formFeedback = document.getElementById('form-feedback');
+        const copyMsgBtn = document.getElementById('copy-msg-btn');
+        const copyStatus = document.getElementById('copy-status');
+
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconHamburger = document.getElementById('icon-hamburger');
+        const iconClose = document.getElementById('icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            iconHamburger.classList.toggle('hidden', !isHidden);
+            iconClose.classList.toggle('hidden', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconHamburger.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // Poblar desplegable de servicios
+        function populateServiceSelect() {
+            bookingServiceSelect.innerHTML = services.map(s =>
+                `<option value="${s.name} (${s.price})">${s.name} — ${s.price}</option>`
+            ).join('');
+        }
+
+        // Renderizar tarjetas de servicios
+        function renderServices(filter = 'todos') {
+            const list = filter === 'todos' ? services : services.filter(s => s.category === filter);
+
+            servicesGrid.innerHTML = list.map(s => `
+                <div class="bg-cream border border-espresso/10 hover:border-roseaccent/50 rounded-3xl p-6 flex flex-col justify-between transition-all hover:-translate-y-1 shadow-sm">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-serif text-2xl font-semibold text-espresso leading-snug">${s.name}</h3>
+                            ${s.badge ? `<span class="shrink-0 text-[11px] font-semibold px-3 py-1 rounded-full bg-roseaccent/15 text-rosedark">${s.badge}</span>` : ''}
+                        </div>
+                        <div class="mt-3 flex items-baseline gap-2.5">
+                            <span class="text-2xl font-bold text-espresso">${s.price}</span>
+                            <span class="text-xs text-muted">ARS · ${s.duration}</span>
+                        </div>
+                        <p class="mt-3 text-sm text-muted leading-relaxed">${s.description}</p>
+                    </div>
+                    <button type="button" onclick="selectService('${s.name} (${s.price})')"
+                        class="mt-6 w-full py-3 px-4 rounded-full bg-white hover:bg-roseaccent text-espresso hover:text-white border border-espresso/15 hover:border-roseaccent font-semibold text-sm transition-all">
+                        Reservar este
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Seleccionar servicio desde tarjeta y bajar al formulario
+        window.selectService = function(value) {
+            bookingServiceSelect.value = value;
+            updateWhatsAppPreview();
+            document.getElementById('turnos').scrollIntoView({ behavior: 'smooth' });
+            bookingServiceSelect.classList.add('ring-2', 'ring-roseaccent');
+            setTimeout(() => bookingServiceSelect.classList.remove('ring-2', 'ring-roseaccent'), 1200);
+        };
+
+        // Tabs de servicios
+        serviceTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                serviceTabs.forEach(t => {
+                    t.className = 'service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream text-muted hover:text-espresso border border-espresso/10';
+                });
+                tab.className = 'service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-roseaccent text-white shadow-md shadow-roseaccent/20';
+                renderServices(tab.dataset.filter);
+            });
+        });
+
+        // Renderizar galería
+        function renderGallery(filter = 'todos') {
+            const list = filter === 'todos' ? galleryItems : galleryItems.filter(g => g.category === filter);
+
+            galleryGrid.innerHTML = list.map(item => `
+                <figure class="group relative overflow-hidden rounded-3xl bg-white border border-espresso/5 shadow-sm">
+                    <img src="${item.img}" alt="${item.title}"
+                         onerror="this.onerror=null;this.src='${item.fallback}';"
+                         class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/10 to-transparent opacity-90"></div>
+                    <figcaption class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between gap-2">
+                        <div>
+                            <span class="inline-block text-[10px] uppercase tracking-widest font-semibold px-2.5 py-1 rounded-full bg-white/90 text-espresso mb-1.5">${item.tag}</span>
+                            <p class="font-serif text-xl font-semibold text-white leading-tight">${item.title}</p>
+                        </div>
+                    </figcaption>
+                </figure>
+            `).join('');
+        }
+
+        // Tabs de galería
+        galleryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                galleryTabs.forEach(t => {
+                    t.className = 'gallery-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-espresso/10 hover:text-espresso';
+                });
+                tab.className = 'gallery-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-espresso text-white';
+                renderGallery(tab.dataset.gallery);
+            });
+        });
+
+        // Armar mensaje de WhatsApp
+        function buildWhatsAppMessage() {
+            const name = clientNameInput.value.trim() || '[Tu Nombre]';
+            const service = bookingServiceSelect.value;
+            const day = bookingDaySelect.value;
+            const time = bookingTimeSelect.value;
+            const note = bookingNoteInput.value.trim();
+
+            let msg = `Hola Aura Studio! ✨\nQuisiera consultar para reservar un turno:\n\n• Nombre: ${name}\n• Servicio: ${service}\n• Día preferido: ${day}\n• Franja horaria: ${time}`;
+            if (note) {
+                msg += `\n• Nota: ${note}`;
+            }
+            msg += `\n\n¿Tienen disponibilidad? ¡Muchas gracias!`;
+            return msg;
+        }
+
+        function updateWhatsAppPreview() {
+            whatsappPreview.textContent = buildWhatsAppMessage();
+        }
+
+        [clientNameInput, bookingServiceSelect, bookingDaySelect, bookingTimeSelect, bookingNoteInput].forEach(el => {
+            el.addEventListener('input', updateWhatsAppPreview);
+            el.addEventListener('change', updateWhatsAppPreview);
+        });
+
+        // Envío del formulario
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = clientNameInput.value.trim();
+
+            if (!name) {
+                formFeedback.textContent = 'Por favor, ingresá tu nombre para armar el mensaje.';
+                formFeedback.className = 'rounded-2xl px-4 py-3 text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+                clientNameInput.focus();
+                return;
+            }
+
+            const phone = '5491155550244';
+            const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(buildWhatsAppMessage())}`;
+
+            formFeedback.innerHTML = '¡Listo! Se generó tu mensaje de reserva. Si no se abrió WhatsApp automáticamente, <a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="underline font-bold text-rosedark">tocá acá</a>.';
+            formFeedback.className = 'rounded-2xl px-4 py-3 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        // Copiar mensaje (usando execCommand para compatibilidad en iframes)
+        copyMsgBtn.addEventListener('click', () => {
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = buildWhatsAppMessage();
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                copyStatus.classList.remove('hidden');
+                setTimeout(() => copyStatus.classList.add('hidden'), 2000);
+            } catch (err) {
+                console.error('Error al copiar:', err);
+            }
+            document.body.removeChild(tempTextArea);
+        });
+
+        // Acordeón de Preguntas Frecuentes
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('.faq-icon');
+                const isOpen = !content.classList.contains('hidden');
+
+                // Cerrar todos primero
+                document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotate-180'));
+
+                if (!isOpen) {
+                    content.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // Inicialización
+        populateServiceSelect();
+        renderServices('todos');
+        renderGallery('todos');
+        updateWhatsAppPreview();
+    </script>
+</body>
+</html>
